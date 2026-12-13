@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Calorie calculator — Shyam Sundar R</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Shyam Sundar R home"><span class="brand-mark">✦</span> shyam<span class="brand-muted">.</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a class="active" href="calculator.html">Calorie calculator</a><a class="nav-cta" href="index.html#start">Work with me <span>→</span></a>
+      </nav>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span></span> Your daily guide</div>
+        <h1 id="page-title">Understand your<br /><em>energy needs.</em></h1>
+        <p>Get a clear, personalized calorie target for your goals — no guesswork, no complicated formulas.</p>
+        <div class="trust-row"><span class="check">✓</span> Based on the Mifflin–St Jeor equation <span class="dot">·</span> Takes 30 seconds</div>
+      </section>
+
+      <div class="calculator-grid">
+        <section class="card form-card" aria-labelledby="form-title">
+          <div class="card-heading">
+            <div><p class="section-label">01 / Your details</p><h2 id="form-title">Tell us about you</h2></div>
+            <span class="sparkle" aria-hidden="true">✦</span>
+          </div>
+          <form id="calorie-form" novalidate>
+            <fieldset class="gender-field">
+              <legend>Gender</legend>
+              <div class="gender-options">
+                <label class="choice"><input type="radio" name="gender" value="male" checked /><span>♂</span> Male</label>
+                <label class="choice"><input type="radio" name="gender" value="female" /><span>♀</span> Female</label>
+              </div>
+            </fieldset>
+            <div class="input-row">
+              <label>Age <span>years</span><input id="age" type="number" min="13" max="100" placeholder="28" required /></label>
+              <label>Height <span>cm</span><input id="height" type="number" min="100" max="250" placeholder="175" required /></label>
+            </div>
+            <label>Weight <span>kg</span><input id="weight" type="number" min="30" max="300" placeholder="70" required /></label>
+            <label>Activity level
+              <select id="activity" required>
+                <option value="1.2">Sedentary — little to no exercise</option>
+                <option value="1.375">Lightly active — 1–3 days/week</option>
+                <option value="1.55" selected>Moderately active — 3–5 days/week</option>
+                <option value="1.725">Very active — 6–7 days/week</option>
+                <option value="1.9">Extra active — physical job/training</option>
+              </select>
+            </label>
+            <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+            <button type="submit" class="calculate-btn">Calculate my calories <span>→</span></button>
+          </form>
+        </section>
+
+        <section class="card results-card" aria-labelledby="results-title" aria-live="polite">
+          <div class="card-heading result-heading">
+            <div><p class="section-label">02 / Your results</p><h2 id="results-title">Your daily targets</h2></div>
+            <span class="result-icon" aria-hidden="true">↗</span>
+          </div>
+          <div id="results-placeholder" class="results-placeholder">
+            <div class="placeholder-icon">◌</div>
+            <h3>Your results will appear here</h3>
+            <p>Fill in your details to see a daily calorie range tailored to you.</p>
+          </div>
+          <div id="results-content" class="results-content hidden">
+            <div class="maintenance-result"><div><span class="result-caption">Maintain weight</span><strong id="maintain-calories">—</strong><span class="unit"> kcal / day</span></div><span class="target-badge">Your baseline</span></div>
+            <div class="goal-list">
+              <div class="goal-row loss"><span class="goal-symbol">−</span><div><strong>Lose weight</strong><small>Steady progress · −0.25 kg/week</small></div><b id="lose-light">—</b><span>kcal</span></div>
+              <div class="goal-row loss"><span class="goal-symbol">−−</span><div><strong>Lose weight</strong><small>Faster progress · −0.5 kg/week</small></div><b id="lose-fast">—</b><span>kcal</span></div>
+              <div class="goal-row gain"><span class="goal-symbol">+</span><div><strong>Gain weight</strong><small>Steady progress · +0.25 kg/week</small></div><b id="gain-light">—</b><span>kcal</span></div>
+            </div>
+            <p class="disclaimer">These are estimates to help you get started. Your actual needs may vary based on your body and routine.</p>
+          </div>
+        </section>
+      </div>
+      <footer>Made for progress, not perfection <span>✦</span></footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
